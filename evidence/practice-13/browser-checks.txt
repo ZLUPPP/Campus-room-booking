@@ -1,0 +1,9 @@
+Browser: Codex in-app browser, local Vite server at http://localhost:5173/.
+Room A, 720-841 before: Unavailable; Bookings may not exceed 120 minutes.
+Room A, 720-841 after: Unavailable; actual 121, max 120, corrective action shown.
+Room A, 720-840 after: Available; no booking saved or confirmed.
+Existing Faculty Meeting 600-660 remains visible before/after.
+Desktop full-page screenshots before.png and after.png visually inspected.
+Mobile width 390 px: mobile.png visually inspected; feedback wraps without clipping.
+GitHub issue list was signed out; no issues/PR/review were created.
+User clarified that teammates should create issues. Ready-to-use issue drafts provided.

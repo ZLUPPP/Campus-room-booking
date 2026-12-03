@@ -67,7 +67,7 @@ export function evaluate(
     reasons.push(`Start must be strictly after the current time (${currentTime} = ${toTime(currentTime)}).`);
   }
   if (end - start > 120) {
-    reasons.push('Bookings may not exceed 120 minutes.');
+    reasons.push(`Requested duration is ${end - start} minutes. Maximum allowed is 120 minutes. Shorten the interval to 120 minutes or less.`);
   }
   if (reasons.length > 0) return { kind: 'unavailable', reasons };
 

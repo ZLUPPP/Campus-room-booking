@@ -7,7 +7,7 @@ const REASON_MALFORMED = 'Start and end must be whole, non-negative minute value
 const REASON_RANGE = 'Times must be within the same day: 0 ≤ start and end ≤ 1440.';
 const REASON_ORDER = 'Start must be strictly earlier than end.';
 const REASON_NOW = 'Start must be strictly after the current time (540 = 9:00 AM).';
-const REASON_DURATION = 'Bookings may not exceed 120 minutes.';
+const REASON_DURATION = 'Requested duration is 121 minutes. Maximum allowed is 120 minutes. Shorten the interval to 120 minutes or less.';
 const REASON_BLOCKED = 'This room is currently blocked and cannot be booked.';
 const REASON_OVERLAP =
   'Overlaps existing booking "Faculty Meeting" (600–660, 10:00 AM–11:00 AM). Touching endpoints are allowed.';
@@ -103,12 +103,30 @@ describe('AC1 interval order and range', () => {
 });
 
 describe('AC2 duration limit', () => {
+  it('rejects a zero-minute request with the ordering reason only', () => {
+    assert.deepEqual(evaluate(ROOM_A, '720', '720', NOW), unavailable(REASON_ORDER));
+  });
+
   it('accepts a 120-minute booking', () => {
     assert.deepEqual(evaluate(ROOM_C, '600', '720', NOW), { kind: 'available' });
   });
 
   it('rejects a 121-minute booking with the duration reason only', () => {
     assert.deepEqual(evaluate(ROOM_C, '600', '721', NOW), unavailable(REASON_DURATION));
+  });
+
+  it('reports the actual duration and a correction for longer requests', () => {
+    assert.deepEqual(evaluate(ROOM_A, '720', '900', NOW), unavailable(
+      'Requested duration is 180 minutes. Maximum allowed is 120 minutes. Shorten the interval to 120 minutes or less.',
+    ));
+  });
+
+  it('preserves existing bookings across 0, 120 and 121-minute requests', () => {
+    const snapshot = structuredClone(FIXTURES);
+    for (const room of FIXTURES) {
+      for (const end of ['720', '840', '841']) evaluate(room, '720', end, NOW);
+    }
+    assert.deepEqual(FIXTURES, snapshot);
   });
 });
 
