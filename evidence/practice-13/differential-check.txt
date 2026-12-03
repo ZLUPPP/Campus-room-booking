@@ -1,0 +1,9 @@
+PASS: 167042 baseline/final comparisons; decisions and all non-duration reasons unchanged.
+zero: 720-720; expected=unavailable; observed={"kind":"unavailable","reasons":["Start must be strictly earlier than end."]}
+120: 720-840; expected=available; observed={"kind":"available"}
+121: 720-841; expected=unavailable; observed={"kind":"unavailable","reasons":["Requested duration is 121 minutes. Maximum allowed is 120 minutes. Shorten the interval to 120 minutes or less."]}
+overlap: 610-650; expected=unavailable; observed={"kind":"unavailable","reasons":["Overlaps existing booking \"Faculty Meeting\" (600–660, 10:00 AM–11:00 AM). Touching endpoints are allowed."]}
+blocked: 720-780; expected=unavailable; observed={"kind":"unavailable","reasons":["This room is currently blocked and cannot be booked."]}
+adjacent-before: 550-600; expected=available; observed={"kind":"available"}
+adjacent-after: 660-720; expected=available; observed={"kind":"available"}
+PASS: mutable room fixtures and existing bookings unchanged.

@@ -1,0 +1,81 @@
+npm notice run vite-react-typescript-starter@0.0.0 test
+npm notice run node --test src/lib/*.test.mjs
+▶ AC5 idle state
+  ✔ is idle when no room is selected (1.098683ms)
+  ✔ is idle when both inputs are empty or whitespace (0.179633ms)
+  ✔ reports malformed when only one input is empty (0.242447ms)
+✔ AC5 idle state (2.562037ms)
+▶ AC1 start must be strictly after the current time
+  ✔ rejects a start in the past (0.20144ms)
+  ✔ rejects a start equal to the current time (0.123392ms)
+  ✔ accepts a start one minute after the current time (0.117246ms)
+✔ AC1 start must be strictly after the current time (0.666716ms)
+▶ AC1 interval order and range
+  ✔ rejects an equal interval with the ordering reason only (0.186817ms)
+  ✔ rejects a reversed interval with the ordering reason only (0.14808ms)
+  ✔ accepts the full valid range boundary ending at 1440 (0.126451ms)
+  ✔ rejects an end beyond 1440 with the range reason only (0.181451ms)
+  ✔ rejects an overlong numeric out-of-range input with the range reason, not malformed (0.101233ms)
+✔ AC1 interval order and range (1.052313ms)
+▶ AC2 duration limit
+  ✔ rejects a zero-minute request with the ordering reason only (0.125158ms)
+  ✔ accepts a 120-minute booking (0.112823ms)
+  ✔ rejects a 121-minute booking with the duration reason only (0.077146ms)
+  ✔ reports the actual duration and a correction for longer requests (0.068193ms)
+  ✔ preserves existing bookings across 0, 120 and 121-minute requests (0.1994ms)
+✔ AC2 duration limit (0.746649ms)
+▶ AC3 blocked room
+  ✔ rejects a valid interval in a blocked room with the blocked reason (0.070056ms)
+✔ AC3 blocked room (0.138977ms)
+▶ AC4 overlaps use half-open intervals
+  ✔ rejects an exact match of an existing booking (0.114704ms)
+  ✔ rejects an interval contained within a booking (0.077851ms)
+  ✔ rejects an interval that spans a booking (0.062133ms)
+  ✔ rejects an interval that partially overlaps the start of a booking (0.060566ms)
+  ✔ rejects an interval that partially overlaps the end of a booking (0.069606ms)
+  ✔ accepts an interval whose end touches the start of a booking (0.055478ms)
+  ✔ accepts an interval whose start touches the end of a booking (0.05527ms)
+✔ AC4 overlaps use half-open intervals (0.673345ms)
+▶ AC1 raw input policy
+  ✔ accepts whole decimal values with surrounding whitespace (0.111523ms)
+  ✔ rejects inputs that are not strict whole decimals (0.163383ms)
+  ✔ parses only strict whole decimals (0.088133ms)
+✔ AC1 raw input policy (0.462748ms)
+▶ 1440 and time formatting
+  ✔ formats 1440 as the end of day (0.064583ms)
+  ✔ formats midnight, noon, and the current time (0.052572ms)
+✔ 1440 and time formatting (0.204092ms)
+▶ immutable fixtures
+  ✔ keeps fixtures deep-equal to their snapshot after evaluation (0.311572ms)
+  ✔ keeps fixtures frozen (0.063075ms)
+✔ immutable fixtures (0.659923ms)
+✔ available agrees with deterministic context (1.705902ms)
+✔ overlap agrees with deterministic context (0.28132ms)
+✔ blocked agrees with deterministic context (0.162423ms)
+✔ reversed agrees with deterministic context (0.150616ms)
+✔ past agrees with deterministic context (0.205027ms)
+✔ duration agrees with deterministic context (0.157739ms)
+✔ touching agrees with deterministic context (0.147698ms)
+✔ range agrees with deterministic context (0.121447ms)
+✔ empty input rejected (0.248738ms)
+✔ malformed input rejected (0.149149ms)
+✔ long input rejected (0.092658ms)
+✔ injection input rejected (0.067495ms)
+✔ decimal input rejected (0.057204ms)
+✔ timeout returns safe fallback (11.005898ms)
+✔ error returns safe fallback (0.423386ms)
+✔ missing-key returns safe fallback (0.138018ms)
+✔ invalid-output returns safe fallback (0.10383ms)
+✔ rejects oversized, HTML and malformed output (0.170389ms)
+✔ mock prompt comparison retains agreement for all three prompts (0.162ms)
+✔ timeout bounds an adapter that ignores cancellation (10.330497ms)
+✔ rejects contradictory structured context before calling adapter (0.760213ms)
+✔ adapter cannot mutate the caller context or authoritative snapshot (0.523085ms)
+ℹ tests 53
+ℹ suites 9
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 183.451843

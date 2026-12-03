@@ -1,0 +1,25 @@
+READ-ONLY AI REVIEW - three perspectives, same assistant; not human approval
+Scope: git diff against ebc1ddb; production change availability.ts:70 only.
+
+Security: no actionable security defect found. availability.ts:69-70 interpolates
+parsed numeric duration only. App.tsx:318 renders reasons as React text. No network,
+secret access or new HTML injection path introduced. Classification: confirmed by
+source inspection for this diff; not a repository-wide security audit.
+
+Performance: no actionable regression found. availability.ts:69-70 adds constant
+arithmetic and short string construction on rejection. Same control flow and
+booking scan at :77. Classification: confirmed by diff inspection; no runtime
+benchmark performed, so any measured speed claim would be unsupported.
+
+Tests: old 121-minute test already existed. availability.test.mjs now checks full
+new wording, zero and 180 minutes, plus immutability across 0/120/121. Existing
+blocked and half-open overlap assertions remain. Confirmed by 53 passing tests.
+Independent method: differential-check.txt compares old/new evaluator on 167042
+pairs and checks mutable fixtures. This is a second verification method performed
+by the same assistant, not independent human review.
+
+Potential finding: long feedback might overflow a narrow panel. Classification:
+confirmed absent in inspected screenshots: desktop and 390 px mobile show
+wrapped feedback without clipping. Browser evidence: before.png, after.png, mobile.png.
+
+No fabricated findings or human approvals. Team must independently verify claims.

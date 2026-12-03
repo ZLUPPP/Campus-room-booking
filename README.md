@@ -34,3 +34,16 @@ Existing Practice 10 evidence is in `evidence/`; Practice 11 checks and review a
 in `evidence/practice-11/`. The PDF report is supplied separately. This repository
 may require GitHub access; the report contains self-contained evidence and local
 startup instructions so assessment does not depend on access to the Bolt editor.
+
+## Practice 13 - Team workflow
+
+The `fix/duration-feedback` branch improves over-limit feedback with the requested
+length, the 120-minute maximum and a corrective action. Booking rules and fixtures
+are unchanged. Run the setup and checks above; reproduce with Room A, start 720,
+end 841 (121 minutes), then end 840 (120 minutes).
+
+Evidence and exact command output: `evidence/practice-13/`. Team-created issues,
+PR text, human review checklist and a hypothetical bounded agent task are in
+`evidence/practice-13/team-handoff.txt`. Teammates create and own the two issues;
+independent human approval is required before merging. No human review or merge
+is claimed by the local implementation.

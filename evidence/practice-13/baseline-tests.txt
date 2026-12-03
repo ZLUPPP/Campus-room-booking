@@ -1,0 +1,78 @@
+npm notice run vite-react-typescript-starter@0.0.0 test
+npm notice run node --test src/lib/*.test.mjs
+▶ AC5 idle state
+  ✔ is idle when no room is selected (3.188911ms)
+  ✔ is idle when both inputs are empty or whitespace (0.226876ms)
+  ✔ reports malformed when only one input is empty (0.361859ms)
+✔ AC5 idle state (5.226676ms)
+▶ AC1 start must be strictly after the current time
+  ✔ rejects a start in the past (0.301867ms)
+  ✔ rejects a start equal to the current time (0.186591ms)
+  ✔ accepts a start one minute after the current time (0.16798ms)
+✔ AC1 start must be strictly after the current time (0.989341ms)
+▶ AC1 interval order and range
+  ✔ rejects an equal interval with the ordering reason only (0.262303ms)
+  ✔ rejects a reversed interval with the ordering reason only (0.175615ms)
+  ✔ accepts the full valid range boundary ending at 1440 (0.160787ms)
+  ✔ rejects an end beyond 1440 with the range reason only (0.218122ms)
+  ✔ rejects an overlong numeric out-of-range input with the range reason, not malformed (0.18304ms)
+✔ AC1 interval order and range (1.463038ms)
+▶ AC2 duration limit
+  ✔ accepts a 120-minute booking (0.16887ms)
+  ✔ rejects a 121-minute booking with the duration reason only (0.12285ms)
+✔ AC2 duration limit (0.421935ms)
+▶ AC3 blocked room
+  ✔ rejects a valid interval in a blocked room with the blocked reason (0.111995ms)
+✔ AC3 blocked room (0.200308ms)
+▶ AC4 overlaps use half-open intervals
+  ✔ rejects an exact match of an existing booking (0.240666ms)
+  ✔ rejects an interval contained within a booking (0.087257ms)
+  ✔ rejects an interval that spans a booking (0.074602ms)
+  ✔ rejects an interval that partially overlaps the start of a booking (0.079926ms)
+  ✔ rejects an interval that partially overlaps the end of a booking (0.076754ms)
+  ✔ accepts an interval whose end touches the start of a booking (0.06908ms)
+  ✔ accepts an interval whose start touches the end of a booking (0.064166ms)
+✔ AC4 overlaps use half-open intervals (0.935711ms)
+▶ AC1 raw input policy
+  ✔ accepts whole decimal values with surrounding whitespace (0.115428ms)
+  ✔ rejects inputs that are not strict whole decimals (0.215619ms)
+  ✔ parses only strict whole decimals (0.124327ms)
+✔ AC1 raw input policy (0.585686ms)
+▶ 1440 and time formatting
+  ✔ formats 1440 as the end of day (0.098083ms)
+  ✔ formats midnight, noon, and the current time (0.072158ms)
+✔ 1440 and time formatting (0.28591ms)
+▶ immutable fixtures
+  ✔ keeps fixtures deep-equal to their snapshot after evaluation (0.290927ms)
+  ✔ keeps fixtures frozen (0.088783ms)
+✔ immutable fixtures (0.579716ms)
+✔ available agrees with deterministic context (2.514039ms)
+✔ overlap agrees with deterministic context (0.240854ms)
+✔ blocked agrees with deterministic context (0.163443ms)
+✔ reversed agrees with deterministic context (0.148814ms)
+✔ past agrees with deterministic context (0.252688ms)
+✔ duration agrees with deterministic context (0.152247ms)
+✔ touching agrees with deterministic context (0.144802ms)
+✔ range agrees with deterministic context (0.120507ms)
+✔ empty input rejected (0.246221ms)
+✔ malformed input rejected (0.149084ms)
+✔ long input rejected (0.078437ms)
+✔ injection input rejected (0.094948ms)
+✔ decimal input rejected (0.082491ms)
+✔ timeout returns safe fallback (10.844197ms)
+✔ error returns safe fallback (0.462642ms)
+✔ missing-key returns safe fallback (0.198396ms)
+✔ invalid-output returns safe fallback (0.145167ms)
+✔ rejects oversized, HTML and malformed output (0.253765ms)
+✔ mock prompt comparison retains agreement for all three prompts (0.201228ms)
+✔ timeout bounds an adapter that ignores cancellation (9.614737ms)
+✔ rejects contradictory structured context before calling adapter (0.455716ms)
+✔ adapter cannot mutate the caller context or authoritative snapshot (0.375194ms)
+ℹ tests 50
+ℹ suites 9
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.971978
