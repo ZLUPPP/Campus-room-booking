@@ -1,0 +1,115 @@
+▶ AC5 idle state
+  ✔ is idle when no room is selected (1.396147ms)
+  ✔ is idle when both inputs are empty or whitespace (0.209667ms)
+  ✔ reports malformed when only one input is empty (0.280232ms)
+✔ AC5 idle state (3.162425ms)
+▶ AC1 start must be strictly after the current time
+  ✔ rejects a start in the past (0.242351ms)
+  ✔ rejects a start equal to the current time (0.143157ms)
+  ✔ accepts a start one minute after the current time (0.135355ms)
+✔ AC1 start must be strictly after the current time (0.791741ms)
+▶ AC1 interval order and range
+  ✔ rejects an equal interval with the ordering reason only (0.233ms)
+  ✔ rejects a reversed interval with the ordering reason only (0.156557ms)
+  ✔ accepts the full valid range boundary ending at 1440 (0.1264ms)
+  ✔ rejects an end beyond 1440 with the range reason only (0.168703ms)
+  ✔ rejects an overlong numeric out-of-range input with the range reason, not malformed (0.117837ms)
+✔ AC1 interval order and range (1.129943ms)
+▶ AC2 duration limit
+  ✔ rejects a zero-minute request with the ordering reason only (0.158053ms)
+  ✔ accepts a 120-minute booking (0.109771ms)
+  ✖ rejects a 121-minute booking with the duration reason only (1.494679ms)
+  ✖ reports the actual duration and a correction for longer requests (0.379498ms)
+  ✔ preserves existing bookings across 0, 120 and 121-minute requests (0.24625ms)
+✖ AC2 duration limit (2.671187ms)
+▶ AC3 blocked room
+  ✔ rejects a valid interval in a blocked room with the blocked reason (0.099721ms)
+✔ AC3 blocked room (0.180198ms)
+▶ AC4 overlaps use half-open intervals
+  ✔ rejects an exact match of an existing booking (0.141884ms)
+  ✔ rejects an interval contained within a booking (0.067822ms)
+  ✔ rejects an interval that spans a booking (0.058676ms)
+  ✔ rejects an interval that partially overlaps the start of a booking (0.069106ms)
+  ✔ rejects an interval that partially overlaps the end of a booking (0.092386ms)
+  ✔ accepts an interval whose end touches the start of a booking (0.084803ms)
+  ✔ accepts an interval whose start touches the end of a booking (0.069328ms)
+✔ AC4 overlaps use half-open intervals (0.800491ms)
+▶ AC1 raw input policy
+  ✔ accepts whole decimal values with surrounding whitespace (0.092032ms)
+  ✔ rejects inputs that are not strict whole decimals (0.16777ms)
+  ✔ parses only strict whole decimals (0.091568ms)
+✔ AC1 raw input policy (0.463522ms)
+▶ 1440 and time formatting
+  ✔ formats 1440 as the end of day (0.067214ms)
+  ✔ formats midnight, noon, and the current time (0.054142ms)
+✔ 1440 and time formatting (0.19906ms)
+▶ immutable fixtures
+  ✔ keeps fixtures deep-equal to their snapshot after evaluation (0.202594ms)
+  ✔ keeps fixtures frozen (0.064985ms)
+✔ immutable fixtures (0.361205ms)
+ℹ tests 31
+ℹ suites 9
+ℹ pass 29
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 161.666484
+
+✖ failing tests:
+
+test at ../../../../Documents/Codex/2026-12-03/new-chat/work/red.test.mjs:114:3
+✖ rejects a 121-minute booking with the duration reason only (1.494679ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      kind: 'unavailable',
+      reasons: [
+  +     'Bookings may not exceed 120 minutes.'
+  -     'Requested duration is 121 minutes. Maximum allowed is 120 minutes. Shorten the interval to 120 minutes or less.'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///home/zlup/Documents/Codex/2026-12-03/new-chat/work/red.test.mjs:115:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'unavailable', reasons: [ 'Bookings may not exceed 120 minutes.' ] },
+    expected: { kind: 'unavailable', reasons: [ 'Requested duration is 121 minutes. Maximum allowed is 120 minutes. Shorten the interval to 120 minutes or less.' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at ../../../../Documents/Codex/2026-12-03/new-chat/work/red.test.mjs:118:3
+✖ reports the actual duration and a correction for longer requests (0.379498ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      kind: 'unavailable',
+      reasons: [
+  +     'Bookings may not exceed 120 minutes.'
+  -     'Requested duration is 180 minutes. Maximum allowed is 120 minutes. Shorten the interval to 120 minutes or less.'
+      ]
+    }
+  
+      at TestContext.<anonymous> (file:///home/zlup/Documents/Codex/2026-12-03/new-chat/work/red.test.mjs:119:12)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Suite.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { kind: 'unavailable', reasons: [ 'Bookings may not exceed 120 minutes.' ] },
+    expected: { kind: 'unavailable', reasons: [ 'Requested duration is 180 minutes. Maximum allowed is 120 minutes. Shorten the interval to 120 minutes or less.' ] },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
